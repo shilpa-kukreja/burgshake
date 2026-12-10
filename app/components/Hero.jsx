@@ -51,7 +51,7 @@ export default function Hero() {
           {/* ── LEFT ─────────────────────────────────────── */}
           <div className="lg:col-span-7 xl:col-span-6">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-neutral-200/80 bg-white/80 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-sm">
+            <div className="md:mt-0 mt-7 inline-flex items-center gap-2.5 rounded-full border border-neutral-200/80 bg-white/80 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-sm">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-500" />

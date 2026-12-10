@@ -2,7 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { MapPin, Phone, Mail, ArrowUpRight, Clock } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  ArrowUpRight,
+  Clock,
+  ChevronDown,
+} from "lucide-react";
 import { api } from "../lib/api";
 
 /* ─── Social icons ──────────────────────────────────── */
@@ -79,6 +86,39 @@ const SUPPORT_LINKS = [
   // { label: "Admin", href: "/admin/login" },
 ];
 
+/* ─── Mobile accordion group ───────────────────────── */
+function FooterGroup({ title, defaultOpen = false, children }) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <div className="border-b border-neutral-200/70 lg:border-0">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between py-4 text-left lg:cursor-default lg:py-0 lg:pointer-events-none"
+      >
+        <h4 className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-neutral-400">
+          {title}
+        </h4>
+        <ChevronDown
+          className={`h-4 w-4 text-neutral-400 transition-transform duration-300 lg:hidden ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-in-out lg:!max-h-none lg:!opacity-100 ${
+          open ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="pb-4 lg:pb-0">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Component ────────────────────────────────────── */
 export default function Footer() {
   const [categories, setCategories] = useState([]);
@@ -111,7 +151,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-gray-200 bg-[#FFF6EC]">
       {/* ── Main footer ─────────────────────────────── */}
       <div className="relative mx-auto max-w-7xl px-6 pt-10 lg:px-10 lg:pt-12">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-16">
           {/* ── Brand column ────────────────────────── */}
           <div className="lg:col-span-4">
             <Link href="/" className="group flex shrink-0 items-center">
@@ -158,45 +198,40 @@ export default function Footer() {
 
           {/* ── Explore ─────────────────────────────── */}
           <div className="lg:col-span-2">
-            <h4 className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-neutral-400">
-              Explore
-            </h4>
-            <ul className="mt-5 space-y-3">
-              {EXPLORE_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-neutral-700 transition-colors duration-300 hover:text-brand-600"
-                  >
-                    {link.label}
-                    <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <FooterGroup title="Explore">
+              <ul className="space-y-3 lg:mt-5">
+                {EXPLORE_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-neutral-700 transition-colors duration-300 hover:text-brand-600"
+                    >
+                      {link.label}
+                      <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </FooterGroup>
           </div>
 
           {/* ── Menu (live categories) ──────────────── */}
           <div className="lg:col-span-2">
-            <h4 className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-neutral-400">
-              Menu
-            </h4>
-            <ul className="mt-5 space-y-3">
-              {categories.length > 0 ? (
-                categories.map((cat) => (
-                  <li key={cat.href}>
-                    <Link
-                      href={cat.href}
-                      className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium capitalize text-neutral-700 transition-colors duration-300 hover:text-brand-600"
-                    >
-                      {cat.label}
-                      <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                    </Link>
-                  </li>
-                ))
-              ) : (
-                /* Fallback while loading or if the fetch failed */
-                <>
+            <FooterGroup title="Menu">
+              <ul className="space-y-3 lg:mt-5">
+                {categories.length > 0 ? (
+                  categories.map((cat) => (
+                    <li key={cat.href}>
+                      <Link
+                        href={cat.href}
+                        className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium capitalize text-neutral-700 transition-colors duration-300 hover:text-brand-600"
+                      >
+                        {cat.label}
+                        <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                      </Link>
+                    </li>
+                  ))
+                ) : (
                   <li>
                     <Link
                       href="/menu"
@@ -206,108 +241,104 @@ export default function Footer() {
                       <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                     </Link>
                   </li>
-                </>
-              )}
-            </ul>
+                )}
+              </ul>
+            </FooterGroup>
           </div>
 
           {/* ── Support ─────────────────────────────── */}
           <div className="lg:col-span-2">
-            <h4 className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-neutral-400">
-              Support
-            </h4>
-            <ul className="mt-5 space-y-3">
-              {SUPPORT_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-neutral-700 transition-colors duration-300 hover:text-brand-600"
-                  >
-                    {link.label}
-                    <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <FooterGroup title="Support">
+              <ul className="space-y-3 lg:mt-5">
+                {SUPPORT_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-neutral-700 transition-colors duration-300 hover:text-brand-600"
+                    >
+                      {link.label}
+                      <ArrowUpRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </FooterGroup>
           </div>
 
           {/* ── Visit ───────────────────────────────── */}
           <div className="lg:col-span-2">
-            <h4 className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-neutral-400">
-              Visit Us
-            </h4>
-            <ul className="mt-5 space-y-4">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
-                <span className="text-[13px] leading-[1.55] text-neutral-600">
-                  AG-34, Spectrum Mall Phase-2, Sector-75, Noida
-                  {/* <br />
-                  Bandra West, Mumbai */}
-                </span>
-              </li>
-              <li>
-                <a
-                  href="tel:+919318483764"
-                  className="flex items-center gap-2.5 text-[13px] font-medium text-neutral-700 transition-colors hover:text-brand-600"
-                >
-                  <Phone className="h-3.5 w-3.5 shrink-0 text-brand-500" />
-                  +91 9318483764
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:hello@burgshake.com"
-                  className="flex items-center gap-2.5 text-[13px] font-medium text-neutral-700 transition-colors hover:text-brand-600"
-                >
-                  <Mail className="h-3.5 w-3.5 shrink-0 text-brand-500" />
-                  hello@burgshake.com
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
-                <span className="text-[13px] leading-[1.55] text-neutral-600">
-                  Every day
-                  <br />
-                  11:00 AM – 11:00 PM
-                </span>
-              </li>
-            </ul>
+            <FooterGroup title="Visit Us">
+              <ul className="space-y-4 lg:mt-5">
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
+                  <span className="text-[13px] leading-[1.55] text-neutral-600">
+                    AG-34, Spectrum Mall Phase-2, Sector-75, Noida
+                  </span>
+                </li>
+                <li>
+                  <a
+                    href="tel:+919318483764"
+                    className="flex items-center gap-2.5 text-[13px] font-medium text-neutral-700 transition-colors hover:text-brand-600"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-brand-500" />
+                    +91 9318483764
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:hello@burgshake.com"
+                    className="flex items-center gap-2.5 text-[13px] font-medium text-neutral-700 transition-colors hover:text-brand-600"
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-brand-500" />
+                    hello@burgshake.com
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
+                  <span className="text-[13px] leading-[1.55] text-neutral-600">
+                    Every day
+                    <br />
+                    11:00 AM – 11:00 PM
+                  </span>
+                </li>
+              </ul>
+            </FooterGroup>
           </div>
         </div>
       </div>
 
-      {/* ── Bottom bar ──────────────────────────────── */}
-      <div className="relative mx-auto mt-8 max-w-7xl border-t border-neutral-200/70 px-6 py-6 lg:px-10">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-[12px] font-medium text-neutral-500">
-            © {new Date().getFullYear()} BurgShake. Made for burger lovers and
-            shake enthusiasts.
-          </p>
+     {/* ── Bottom bar ──────────────────────────────── */}
+<div className="relative mx-auto mt-8 max-w-7xl px-6 py-6 lg:border-t lg:border-neutral-200/70 lg:px-10">
+  <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+    <p className="text-[12px] font-medium text-neutral-500">
+      © {new Date().getFullYear()} BurgShake. Made for burger lovers and
+      shake enthusiasts.
+    </p>
 
-          <div className="flex items-center gap-5 text-[12px] font-medium text-neutral-500">
-            <Link
-              href="/terms"
-              className="transition-colors hover:text-brand-600"
-            >
-              Terms
-            </Link>
-            <span className="h-3 w-px bg-neutral-300" />
-            <Link
-              href="/privacy"
-              className="transition-colors hover:text-brand-600"
-            >
-              Privacy
-            </Link>
-            <span className="h-3 w-px bg-neutral-300" />
-            <Link
-              href="/contact"
-              className="transition-colors hover:text-brand-600"
-            >
-              Support
-            </Link>
-          </div>
-        </div>
-      </div>
+    <div className="flex items-center gap-5 text-[12px] font-medium text-neutral-500">
+      <Link
+        href="/terms"
+        className="transition-colors hover:text-brand-600"
+      >
+        Terms
+      </Link>
+      <span className="h-3 w-px bg-neutral-300" />
+      <Link
+        href="/privacy"
+        className="transition-colors hover:text-brand-600"
+      >
+        Privacy
+      </Link>
+      <span className="h-3 w-px bg-neutral-300" />
+      <Link
+        href="/contact"
+        className="transition-colors hover:text-brand-600"
+      >
+        Support
+      </Link>
+    </div>
+  </div>
+</div>
     </footer>
   );
 }
