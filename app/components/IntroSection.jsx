@@ -60,7 +60,7 @@ export default function IntroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-screen w-full">
+    <section className="relative isolate min-h-screen w-full">
       {/* ── Floating mascot straddling the boundary ───── */}
       <div className="pointer-events-none absolute left-1/2 top-[-1.5rem] z-50 -translate-x-1/2 -translate-y-1/2 sm:left-auto sm:right-8 sm:translate-x-0 lg:right-14">
         <div className="animate-float-y-slow">
@@ -80,8 +80,8 @@ export default function IntroSection() {
         />
       </div>
 
-      {/* ── Fixed background image (Unsplash — no local file needed) ── */}
-      <div className="fixed inset-0 -z-10">
+      {/* ── Background image (scrolls with the section) ── */}
+      <div className="absolute inset-0 -z-10">
         <div className="relative h-full w-full">
           <img
             src="/about/background.jpeg"
