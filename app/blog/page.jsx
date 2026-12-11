@@ -276,7 +276,7 @@ function BlogPageContent() {
                       <img
                         src={resolveImageUrl(blog.img)}
                         alt={blog.title}
-                        className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+                        className="h-full w-full object-fill transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
                         loading="lazy"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-brand-500/0 mix-blend-overlay transition-colors duration-500 group-hover:bg-brand-500/12" />
