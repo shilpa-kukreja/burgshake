@@ -22,6 +22,9 @@ export const metadata = {
   title: "Burgshake — Handcrafted Burgers & Thick Shakes",
   description:
     "Takeaway-only burger café. Handcrafted recipes, premium ingredients, ready in 15 minutes.",
+  icons: {
+    icon: "/favicon/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }) {
